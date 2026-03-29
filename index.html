@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجري التجريبي</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- PayPal SDK -->
+    <script 
+      src="https://www.paypal.com/sdk/js?client-id=BAAztA-jZ2KMgTSFKyS1zKtFtroB2it-OQY4_KAraumgFb4YP88CGJ3iTouGICICUe1kfbCeLGimIwQ&components=hosted-buttons&disable-funding=venmo&currency=USD">
+    </script>
+</head>
+<body>
+    <header>
+        <h1>مرحباً بك في المتجر</h1>
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="about.html">عن المتجر</a>
+            <a href="contact.html">تواصل معنا</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="products">
+            <h2>المنتجات</h2>
+            <div class="product-item">
+                <h3>One Snack</h3>
+                <p>ون سنك</p>
+                <span>السعر: $10</span>
+
+                <!-- زر بايبال -->
+                <div id="paypal-button-container-1"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 المتجر التجريبي</p>
+    </footer>
+
+    <script>
+      paypal.Buttons({
+        style: {
+            layout: 'vertical',
+            color:  'blue',
+            shape:  'rect',
+            label:  'paypal'
+        },
+        createOrder: function(data, actions) {
+            return actions.order.create({
+                purchase_units: [{
+                    reference_id: "ONESNACK",
+                    amount: {
+                        value: '10.00'
+                    }
+                }]
+            });
+        },
+        onApprove: function(data, actions) {
+            return actions.order.capture().then(function(details) {
+                alert('شكراً على شرائك، ' + details.payer.name.given_name + '!');
+            });
+        }
+      }).render('#paypal-button-container-1');
+    </script>
+</body>
+</html>
